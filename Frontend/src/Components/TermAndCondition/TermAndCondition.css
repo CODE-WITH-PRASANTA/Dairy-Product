@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,900;1,400&family=Nunito:wght@500;600;800&display=swap');
+
+.Terms {
+  --green-dark: #06451f;
+  --green: #0c6b2c;
+  --gold: #e9b516;
+  --page-bg: #fdf7e6; /* change this to recolour the whole page */
+
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--page-bg);
+  color: #1d2b21;
+  font-family: 'Nunito', system-ui, sans-serif;
+}
+
+.Terms *,
+.Terms *::before,
+.Terms *::after {
+  box-sizing: border-box;
+}
+
+/* Heading */
+.Terms__header {
+  padding: clamp(28px, 4vw, 52px) 16px clamp(12px, 2vw, 24px);
+  text-align: center;
+}
+
+.Terms__title {
+  margin: 0;
+  color: var(--green-dark);
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: clamp(30px, 5.5vw, 48px);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.Terms__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 10px 0;
+  color: var(--green);
+}
+
+.Terms__divider::before,
+.Terms__divider::after {
+  content: '';
+  width: clamp(40px, 8vw, 70px);
+  height: 2px;
+  background: var(--gold);
+}
+
+.Terms__subtitle {
+  max-width: 48ch;
+  margin: 0 auto;
+  color: #3d4d42;
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: clamp(14px, 1.8vw, 17px);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* Term cards */
+.Terms__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 22px);
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(12px, 2vw, 20px) clamp(12px, 4vw, 48px) clamp(32px, 5vw, 64px);
+  list-style: none;
+}
+
+.Terms__card {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 24px);
+  padding: clamp(14px, 2vw, 24px);
+  border: 1px solid #efd57a;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 10px 24px -16px rgba(105, 80, 0, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* The 7th card stretches across both columns */
+.Terms__card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.Terms__card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 28px -16px rgba(6, 69, 31, 0.45);
+}
+
+.Terms__icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: clamp(50px, 8vw, 70px);
+  aspect-ratio: 1;
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #16843b, var(--green-dark));
+  box-shadow: inset 0 0 0 3px #fff;
+  color: #fff;
+  font-size: clamp(20px, 3.2vw, 29px);
+}
+
+.Terms__cardTitle {
+  margin: 0 0 5px;
+  color: var(--green-dark);
+  font-size: clamp(17px, 2.3vw, 21px);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.Terms__text {
+  margin: 0;
+  font-size: clamp(14px, 1.7vw, 15.5px);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+@media (max-width: 899.98px) {
+  .Terms__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 599.98px) {
+  .Terms__card {
+    align-items: flex-start;
+    border-radius: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Terms__card {
+    transition: none;
+  }
+}

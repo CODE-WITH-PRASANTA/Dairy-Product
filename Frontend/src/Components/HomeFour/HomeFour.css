@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap');
+
+.HomeFour {
+  --green-dark: #063d22;
+  --green: #0b6b2f;
+  --gold: #f7b500;
+  --white: #ffffff;
+
+  padding: clamp(40px, 7vw, 100px) 0;
+  overflow: hidden;
+  font-family: 'Nunito', system-ui, sans-serif;
+  background: var(--white);
+}
+
+.HomeFour *,
+.HomeFour *::before,
+.HomeFour *::after {
+  box-sizing: border-box;
+}
+
+.HomeFour__container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Image ---------- */
+.HomeFour__media {
+  position: relative;
+  margin: 0;
+}
+
+/* Gold outline set behind the photo */
+.HomeFour__media::before {
+  content: '';
+  position: absolute;
+  inset: 18px -14px -14px 18px;
+  border: 2px solid rgba(247, 181, 0, 0.7);
+  border-radius: 28px;
+}
+
+.HomeFour__frame {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #f4f1e4;
+  box-shadow: 0 24px 50px rgba(6, 61, 34, 0.18);
+}
+
+.HomeFour__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.HomeFour__media:hover .HomeFour__image {
+  transform: scale(1.05);
+}
+
+.HomeFour__caption {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  padding: 11px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--green-dark);
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+}
+
+/* ---------- Text ---------- */
+.HomeFour__tagline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.HomeFour__tagline::before {
+  content: '';
+  width: 28px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--gold);
+}
+
+.HomeFour__title {
+  margin: 0 0 18px;
+  color: var(--green-dark);
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.HomeFour__text {
+  max-width: 620px;
+  margin: 0 0 14px;
+  color: #5d6f64;
+  font-size: clamp(14px, 1.3vw, 16px);
+  line-height: 1.8;
+}
+
+.HomeFour__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 13px 26px;
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  background: var(--green-dark);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.HomeFour__link:hover {
+  background: var(--gold);
+  color: var(--green-dark);
+}
+
+.HomeFour__arrow {
+  transition: transform 0.25s ease;
+}
+
+.HomeFour__link:hover .HomeFour__arrow {
+  transform: translate(3px, -3px);
+}
+
+.HomeFour__link:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+
+/* ---------- Entrance animation ---------- */
+.HomeFour__media,
+.HomeFour__content {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.HomeFour--visible .HomeFour__media,
+.HomeFour--visible .HomeFour__content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.HomeFour--visible .HomeFour__content {
+  transition-delay: 0.15s;
+}
+
+/* ---------- Tablet: image on top ---------- */
+@media (max-width: 991px) {
+  .HomeFour__container {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 720px;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 575px) {
+  .HomeFour__container { padding: 0 16px; }
+
+  .HomeFour__media::before {
+    inset: 12px -8px -8px 12px;
+    border-radius: 20px;
+  }
+
+  .HomeFour__frame {
+    aspect-ratio: 1 / 1;
+    border-radius: 20px;
+  }
+
+  .HomeFour__caption {
+    left: 12px;
+    bottom: 12px;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .HomeFour__link {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .HomeFour * {
+    transition: none !important;
+  }
+
+  .HomeFour__media,
+  .HomeFour__content {
+    opacity: 1;
+    transform: none;
+  }
+}

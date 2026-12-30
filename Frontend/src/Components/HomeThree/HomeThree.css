@@ -1,0 +1,321 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap');
+
+.HomeThree {
+  --green-dark: #063d22;
+  --green: #0b6b2f;
+  --gold: #f7b500;
+  --white: #ffffff;
+  --border: #e8e9df;
+  --muted: #6b776f;
+
+  padding: 64px 0;
+  font-family: 'Nunito', system-ui, sans-serif;
+  background: #f8f7f0;
+}
+
+.HomeThree *,
+.HomeThree *::before,
+.HomeThree *::after {
+  box-sizing: border-box;
+}
+
+.HomeThree__container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Header ---------- */
+.HomeThree__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.HomeThree__tagline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.HomeThree__tagline::before {
+  content: '';
+  width: 28px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--gold);
+}
+
+.HomeThree__title {
+  margin: 0;
+  color: var(--green-dark);
+  font-size: clamp(26px, 3.6vw, 46px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.HomeThree__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.HomeThree__search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 240px;
+  height: 46px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--white);
+}
+
+.HomeThree__search:focus-within {
+  border-color: var(--green);
+}
+
+.HomeThree__searchIcon {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+
+.HomeThree__input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--green-dark);
+  font: 600 14px 'Nunito', system-ui, sans-serif;
+}
+
+.HomeThree__filters {
+  display: flex;
+  gap: 8px;
+}
+
+.HomeThree__filter {
+  height: 46px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--green-dark);
+  font: 700 13.5px 'Nunito', system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.HomeThree__filter--active {
+  border-color: var(--green-dark);
+  background: var(--green-dark);
+  color: var(--white);
+}
+
+/* ---------- Grid ---------- */
+.HomeThree__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.HomeThree__card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--white);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.HomeThree__card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 34px rgba(6, 61, 34, 0.12);
+}
+
+.HomeThree__media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.HomeThree__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.HomeThree__card:hover .HomeThree__image {
+  transform: scale(1.05);
+}
+
+.HomeThree__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #eaf3df;
+  color: var(--green-dark);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.HomeThree__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.HomeThree__name {
+  margin: 0 0 6px;
+  color: var(--green-dark);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.HomeThree__size {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.HomeThree__priceRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin-top: auto;
+  margin-bottom: 14px;
+}
+
+.HomeThree__price {
+  color: var(--green-dark);
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.HomeThree__mrp {
+  color: #98a29b;
+  font-size: 12.5px;
+}
+
+.HomeThree__discount {
+  margin-left: auto;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.HomeThree__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--green-dark);
+  font-size: 13.5px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.HomeThree__button:hover {
+  border-color: var(--green-dark);
+  background: var(--green-dark);
+  color: var(--white);
+}
+
+.HomeThree__empty {
+  margin: 0;
+  padding: 48px 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.HomeThree a:focus-visible,
+.HomeThree button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Laptop ---------- */
+@media (max-width: 1199px) {
+  .HomeThree__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 991px) {
+  .HomeThree { padding: 48px 0; }
+  .HomeThree__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- Mobile: 2 per row ---------- */
+@media (max-width: 767px) {
+  .HomeThree { padding: 36px 0; }
+  .HomeThree__container { padding: 0 12px; }
+  .HomeThree__header { margin-bottom: 22px; }
+  .HomeThree__tools,
+  .HomeThree__search { width: 100%; }
+  .HomeThree__input { font-size: 16px; } /* stops iPhone zoom */
+
+  .HomeThree__filters {
+    width: 100%;
+    overflow-x: auto;
+    padding: 3px;
+  }
+
+  .HomeThree__filter {
+    flex-shrink: 0;
+    height: 40px;
+  }
+
+  .HomeThree__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .HomeThree__card { border-radius: 14px; }
+  .HomeThree__body { padding: 10px; }
+  .HomeThree__badge { top: 8px; left: 8px; font-size: 10px; }
+  .HomeThree__name { font-size: 13.5px; }
+  .HomeThree__size { margin-bottom: 8px; font-size: 11px; }
+  .HomeThree__priceRow { margin-bottom: 10px; }
+  .HomeThree__price { font-size: 17px; }
+  .HomeThree__mrp { font-size: 11px; }
+  .HomeThree__discount { display: none; } /* badge already shows it */
+  .HomeThree__button { min-height: 40px; font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .HomeThree * {
+    transition: none !important;
+  }
+}

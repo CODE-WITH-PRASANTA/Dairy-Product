@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap');
+
+.AboutThree {
+  --green-dark: #063d22;
+  --green: #0b6b2f;
+  --green-bright: #12a832;
+  --gold: #f7b500;
+
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 4vw, 44px) clamp(16px, 8vw, 120px);
+  background: linear-gradient(90deg, #fdf6e3, #fffbf0 50%, #fdf6e3);
+  border-block: 1px solid rgba(247, 181, 0, 0.35);
+  font-family: 'Nunito', system-ui, sans-serif;
+  color: var(--green-dark);
+}
+
+.AboutThree__list {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.AboutThree__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 12px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: calc(var(--i) * 0.12s);
+}
+
+.AboutThree--visible .AboutThree__item {
+  opacity: 1;
+  transform: none;
+}
+
+.AboutThree__item + .AboutThree__item {
+  border-left: 1px solid rgba(247, 181, 0, 0.7);
+}
+
+.AboutThree__icon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(247, 181, 0, 0.6);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--green);
+  font-size: 32px;
+  box-shadow: 0 10px 22px -12px rgba(6, 61, 34, 0.45);
+}
+
+.AboutThree__value {
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.AboutThree__label {
+  margin-top: 2px;
+  font-size: clamp(14px, 1.4vw, 17px);
+  font-weight: 600;
+}
+
+.AboutThree__leaf {
+  position: absolute;
+  bottom: -6px;
+  width: clamp(60px, 9vw, 130px);
+  pointer-events: none;
+}
+
+.AboutThree__leaf--left { left: -6px; }
+.AboutThree__leaf--right { right: -6px; transform: scaleX(-1); }
+
+.AboutThree__leafBack { fill: var(--green); }
+.AboutThree__leafFront { fill: var(--green-bright); }
+
+.AboutThree__leafVein {
+  fill: none;
+  stroke: #d8f2b8;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* Tablet and mobile: two by two */
+@media (max-width: 767.98px) {
+  .AboutThree {
+    padding: 24px 16px 56px;
+  }
+
+  .AboutThree__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 24px;
+  }
+
+  .AboutThree__item:nth-child(3) {
+    border-left: 0;
+  }
+
+  .AboutThree__icon {
+    width: 58px;
+    height: 58px;
+    font-size: 27px;
+  }
+
+  .AboutThree__leaf {
+    width: 62px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .AboutThree__item {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,281 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap');
+
+.HomeSix {
+  --green-deep: #04291a;
+  --green-dark: #063d22;
+  --gold: #f7b500;
+  --gold-light: #ffe08a;
+  --white: #ffffff;
+
+  padding: clamp(44px, 7vw, 96px) 0;
+  overflow: hidden;
+  font-family: 'Nunito', system-ui, sans-serif;
+  color: var(--white);
+  background:
+    radial-gradient(circle at 78% 50%, rgba(247, 181, 0, 0.18), transparent 42%),
+    linear-gradient(135deg, var(--green-dark), var(--green-deep));
+}
+
+.HomeSix *,
+.HomeSix *::before,
+.HomeSix *::after {
+  box-sizing: border-box;
+}
+
+.HomeSix__container {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: 48px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Text ---------- */
+.HomeSix__tagline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.HomeSix__tagline::before {
+  content: '';
+  width: 28px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--gold);
+}
+
+.HomeSix__title {
+  max-width: 640px;
+  margin: 0 0 20px;
+  font-size: clamp(32px, 5.2vw, 68px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.HomeSix__text {
+  max-width: 540px;
+  margin: 0 0 22px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(14.5px, 1.4vw, 17px);
+  line-height: 1.75;
+}
+
+.HomeSix__features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 30px;
+  padding: 0;
+  list-style: none;
+}
+
+.HomeSix__feature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.HomeSix__check {
+  color: var(--gold);
+}
+
+/* ---------- Store buttons ---------- */
+.HomeSix__stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.HomeSix__store {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 190px;
+  padding: 11px 20px;
+  border: 1.5px solid rgba(247, 181, 0, 0.65);
+  border-radius: 14px;
+  background: #000000;
+  color: var(--white);
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.HomeSix__store:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-light);
+  box-shadow: 0 14px 28px rgba(247, 181, 0, 0.28);
+}
+
+.HomeSix__store:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+}
+
+.HomeSix__storeIcon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  fill: var(--gold);
+}
+
+.HomeSix__storeText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.HomeSix__storeSmall {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.HomeSix__storeBig {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+/* ---------- Phone ---------- */
+.HomeSix__visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.HomeSix__glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(440px, 100%);
+  aspect-ratio: 1;
+  border: 1px solid rgba(247, 181, 0, 0.3);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 0 34px rgba(255, 255, 255, 0.025);
+  transform: translate(-50%, -50%);
+}
+
+.HomeSix__phone {
+  position: relative;
+  width: min(320px, 78vw);
+  aspect-ratio: 9 / 19.5;
+  padding: 10px;
+  border: 2px solid #6c6c6c;
+  border-radius: 48px;
+  background: #0c0c0c;
+  box-shadow: 0 36px 70px rgba(0, 0, 0, 0.5);
+  animation: HomeSix-float 5s ease-in-out infinite;
+}
+
+.HomeSix__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 38px;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Used when the image has its own phone frame */
+.HomeSix__phone--plain {
+  aspect-ratio: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.HomeSix__phone--plain .HomeSix__image {
+  height: auto;
+  border-radius: 0;
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.45));
+}
+
+/* ---------- Entrance animation ---------- */
+.HomeSix__content,
+.HomeSix__visual {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.HomeSix--visible .HomeSix__content,
+.HomeSix--visible .HomeSix__visual {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.HomeSix--visible .HomeSix__visual {
+  transition-delay: 0.15s;
+}
+
+/* ---------- Tablet and mobile: stacked, centred ---------- */
+@media (max-width: 899px) {
+  .HomeSix__container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+    text-align: center;
+  }
+
+  .HomeSix__tagline,
+  .HomeSix__features,
+  .HomeSix__stores {
+    justify-content: center;
+  }
+
+  .HomeSix__title,
+  .HomeSix__text {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 575px) {
+  .HomeSix__container { padding: 0 16px; gap: 44px; }
+  .HomeSix__feature { font-size: 12.5px; padding: 8px 12px; }
+  .HomeSix__stores { gap: 10px; }
+  .HomeSix__store {
+    flex: 1 1 140px;
+    justify-content: center;
+    min-width: 0;
+    padding: 10px 12px;
+    text-align: left;
+  }
+  .HomeSix__storeIcon { width: 22px; height: 22px; }
+  .HomeSix__storeBig { font-size: 16px; }
+  .HomeSix__phone { width: min(260px, 72vw); border-radius: 40px; }
+  .HomeSix__image { border-radius: 30px; }
+}
+
+@keyframes HomeSix-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .HomeSix * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .HomeSix__content,
+  .HomeSix__visual {
+    opacity: 1;
+    transform: none;
+  }
+}

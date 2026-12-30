@@ -1,0 +1,453 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap');
+
+/* Reserves the full un-scrolled navbar height so page content never jumps */
+.Navbar__spacer {
+  width: 100%;
+  height: 114px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.Navbar {
+  /* Colours taken from the TopLife logo */
+  --green-dark: #063d22;
+  --green: #0b6b2f;
+  --green-bright: #12a832;
+  --gold: #f7b500;
+  --orange: #ff7a00;
+  --white: #ffffff;
+  --bar-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --height: 108px;
+  --logo: 92px;
+
+  /* Always fixed and smoothly translated so overflow: hidden never breaks it */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: 'Nunito', system-ui, sans-serif;
+  background-color: rgba(255, 255, 255, 0.95);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-top: 6px solid var(--green-dark);
+  box-shadow: 0 2px 12px rgba(6, 61, 34, 0.04);
+  transform: translate3d(0, var(--topbar-h, 48px), 0);
+  will-change: transform;
+  transition: transform 0.38s var(--bar-ease),
+    background-color 0.38s ease,
+    box-shadow 0.38s ease;
+}
+
+.Navbar--scrolled {
+  --height: 80px;
+  --logo: 68px;
+  background-color: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 10px 30px rgba(6, 61, 34, 0.16);
+  transform: translate3d(0, 0, 0);
+}
+
+.Navbar *,
+.Navbar *::before,
+.Navbar *::after {
+  box-sizing: border-box;
+}
+
+/* Gold line under the bar */
+.Navbar::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--green-dark),
+    var(--green-bright),
+    var(--gold),
+    var(--orange),
+    var(--gold),
+    var(--green-bright),
+    var(--green-dark)
+  );
+}
+
+.Navbar__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1360px;
+  height: var(--height);
+  margin: 0 auto;
+  padding: 0 24px;
+  transition: height 0.38s var(--bar-ease);
+}
+
+/* ---------- Logo ---------- */
+.Navbar__logo {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--logo);
+  aspect-ratio: 1277 / 1231;
+  animation: Navbar-logoIn 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) both,
+    Navbar-float 4s ease-in-out 0.9s infinite;
+  transition: width 0.38s var(--bar-ease);
+}
+
+.Navbar__logoImage {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 8px rgba(6, 61, 34, 0.32));
+  transition: transform 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+/* Rotating gold and green ring */
+.Navbar__logoRing {
+  position: absolute;
+  top: 5.5%;
+  left: 6%;
+  width: 87%;
+  height: 88%;
+  border-radius: 50%;
+  background: conic-gradient(
+    transparent,
+    var(--gold),
+    var(--orange),
+    transparent 45%,
+    var(--green-bright),
+    transparent 85%
+  );
+  filter: blur(3px);
+  animation: Navbar-spin 4s linear infinite;
+}
+
+/* Light sweep across the circle */
+.Navbar__logoShine {
+  position: absolute;
+  z-index: 2;
+  top: 9%;
+  left: 9.5%;
+  width: 80%;
+  height: 80.5%;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.Navbar__logoShine::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -70%;
+  width: 35%;
+  height: 140%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  transform: skewX(-20deg);
+  animation: Navbar-shine 4.5s ease-in-out infinite;
+}
+
+.Navbar__logo:hover .Navbar__logoImage {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+/* ---------- Links ---------- */
+.Navbar__list {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.Navbar__link {
+  position: relative;
+  display: block;
+  padding: 10px 11px;
+  color: var(--green-dark);
+  font-size: 15.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.Navbar__link::after {
+  content: '';
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  bottom: 2px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--orange));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.Navbar__link:hover,
+.Navbar__link--active {
+  color: var(--green-bright);
+}
+
+.Navbar__link:hover::after,
+.Navbar__link--active::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Button ---------- */
+.Navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.Navbar__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  background: linear-gradient(
+    120deg,
+    var(--green-dark),
+    var(--green),
+    var(--green-dark)
+  );
+  background-size: 200% 100%;
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px rgba(6, 61, 34, 0.25);
+  transition: background-position 0.5s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.Navbar__button:hover {
+  background-position: 100% 0;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(247, 181, 0, 0.38);
+}
+
+.Navbar__button--menu,
+.Navbar__toggle,
+.Navbar__overlay {
+  display: none;
+}
+
+.Navbar a:focus-visible,
+.Navbar button:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1199px) {
+  .Navbar__toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: var(--green-dark);
+    cursor: pointer;
+  }
+
+  .Navbar__bar {
+    width: 22px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--gold);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .Navbar--open .Navbar__bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .Navbar--open .Navbar__bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .Navbar--open .Navbar__bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  .Navbar__menu {
+    position: absolute;
+    z-index: 2;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - var(--topbar-h, 48px) - var(--height) - 6px);
+    max-height: calc(100dvh - var(--topbar-h, 48px) - var(--height) - 6px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 12px 24px 24px;
+    background: var(--white);
+    border-bottom: 3px solid var(--gold);
+    border-radius: 0 0 24px 24px;
+    box-shadow: 0 24px 40px rgba(6, 61, 34, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  }
+
+  .Navbar--scrolled .Navbar__menu {
+    max-height: calc(100vh - var(--height) - 6px);
+    max-height: calc(100dvh - var(--height) - 6px);
+  }
+
+  .Navbar--open .Navbar__menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .Navbar__list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px 16px;
+  }
+
+  .Navbar__item {
+    opacity: 0;
+    transform: translateX(-12px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .Navbar--open .Navbar__item {
+    opacity: 1;
+    transform: translateX(0);
+    transition-delay: calc(var(--i) * 40ms);
+  }
+
+  .Navbar__link {
+    padding: 14px 11px;
+    font-size: 17px;
+  }
+
+  .Navbar__overlay {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: rgba(3, 30, 16, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s;
+  }
+
+  .Navbar--open .Navbar__overlay {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@media (max-width: 599px) {
+  .Navbar__spacer {
+    height: 90px;
+  }
+
+  .Navbar {
+    --height: 84px;
+    --logo: 68px;
+  }
+
+  .Navbar--scrolled {
+    --height: 70px;
+    --logo: 56px;
+  }
+
+  .Navbar__container {
+    padding: 0 16px;
+  }
+
+  .Navbar__list {
+    grid-template-columns: 1fr;
+  }
+
+  .Navbar__button--bar {
+    display: none;
+  }
+
+  .Navbar__button--menu {
+    display: flex;
+    margin-top: 16px;
+  }
+}
+
+/* ---------- Animations ---------- */
+@keyframes Navbar-logoIn {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-40deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes Navbar-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes Navbar-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes Navbar-shine {
+  0%,
+  55% {
+    left: -70%;
+  }
+  85%,
+  100% {
+    left: 140%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Navbar,
+  .Navbar *,
+  .Navbar *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

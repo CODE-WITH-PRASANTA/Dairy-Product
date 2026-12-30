@@ -1,0 +1,292 @@
+.Herosection {
+  --green-dark: #063d22;
+  --gold: #f7b500;
+  --orange: #ff7a00;
+  --white: #ffffff;
+  --page: #ffffff; /* colour of the section below the slider */
+  --duration: 2.5s;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  /* screen height minus topbar and navbar */
+  height: clamp(480px, calc(100vh - 162px), 820px);
+  overflow: hidden;
+  background: var(--green-dark);
+}
+
+.Herosection *,
+.Herosection *::before,
+.Herosection *::after {
+  box-sizing: border-box;
+}
+
+/* Read by screen readers and search engines only */
+.Herosection__heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Slides ---------- */
+.Herosection__slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.Herosection__slide--previous {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+}
+
+.Herosection__slide--active {
+  z-index: 2;
+  opacity: 1;
+  visibility: visible;
+  animation: Herosection-fadeIn 0.7s ease both;
+}
+
+.Herosection__image,
+.Herosection__backdrop {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.Herosection__backdrop {
+  filter: blur(30px) brightness(0.85);
+  transform: scale(1.2);
+}
+
+/* New image comes into focus, then drifts slowly */
+.Herosection__slide--active .Herosection__image {
+  animation:
+    Herosection-focus 0.9s cubic-bezier(0.16, 1, 0.3, 1) both,
+    Herosection-drift 2.3s linear 0.9s forwards;
+}
+
+.Herosection__slide--previous .Herosection__image {
+  transform: scale(1.07);
+}
+
+.Herosection__beam {
+  position: absolute;
+  z-index: 3;
+  top: -20%;
+  left: -40%;
+  width: 24%;
+  height: 140%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent,
+    rgba(255, 232, 160, 0.5), transparent);
+  transform: skewX(-18deg);
+  animation: Herosection-beam 1s ease-in-out both;
+}
+
+/* ---------- Floating gold lights ---------- */
+.Herosection__sparks {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.Herosection__spark {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50%;
+  background: #ffe59a;
+  box-shadow: 0 0 12px 4px rgba(247, 181, 0, 0.55);
+  opacity: 0;
+  animation: Herosection-rise linear infinite;
+}
+
+/* ---------- Bottom blur and fade ---------- */
+.Herosection__fade {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26%;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent,
+    rgba(255, 255, 255, 0.4) 55%, var(--page));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 70%);
+  mask-image: linear-gradient(180deg, transparent, #000 70%);
+}
+
+/* ---------- Controls ---------- */
+.Herosection__arrow {
+  position: absolute;
+  z-index: 4;
+  top: 45%;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  background: rgba(6, 61, 34, 0.4);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--white);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.Herosection__arrow:hover {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--green-dark);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.Herosection__arrow--prev { left: 24px; }
+.Herosection__arrow--next { right: 24px; }
+
+.Herosection__dots {
+  position: absolute;
+  z-index: 4;
+  bottom: 24px;
+  left: 50%;
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(6, 61, 34, 0.75);
+  transform: translateX(-50%);
+}
+
+.Herosection__dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: width 0.4s ease;
+}
+
+.Herosection__dot--active {
+  width: 46px;
+}
+
+.Herosection__progress {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--gold), var(--orange));
+  transform-origin: left;
+  animation: Herosection-progress var(--duration) linear forwards;
+}
+
+.Herosection--paused .Herosection__progress {
+  animation-play-state: paused;
+}
+
+.Herosection button:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1023px) {
+  .Herosection { height: clamp(440px, 80vw, 640px); }
+}
+
+/* ---------- Mobile: full banner in a premium card ---------- */
+@media (max-width: 767px) {
+  .Herosection {
+    width: auto;
+    height: auto;
+    aspect-ratio: 3 / 2; /* same shape as the banners */
+    margin: 12px 12px 4px;
+    border: 1.5px solid rgba(247, 181, 0, 0.8);
+    border-radius: 18px;
+    box-shadow: 0 14px 30px rgba(6, 61, 34, 0.22);
+  }
+
+  /* No zoom crop, so banner text stays fully visible */
+  .Herosection__slide--active .Herosection__image {
+    animation: Herosection-fadeIn 0.7s ease both;
+  }
+
+  .Herosection__slide--previous .Herosection__image {
+    transform: none;
+  }
+
+  /* Swipe to change, so arrows are not needed */
+  .Herosection__arrow,
+  .Herosection__fade,
+  .Herosection__sparks,
+  .Herosection__backdrop {
+    display: none;
+  }
+
+  .Herosection__dots { bottom: 7px; gap: 5px; padding: 4px 8px; }
+  .Herosection__dot { width: 6px; height: 6px; }
+  .Herosection__dot--active { width: 24px; }
+}
+
+/* ---------- Animations ---------- */
+@keyframes Herosection-fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes Herosection-focus {
+  from { transform: scale(1.14); filter: blur(14px) brightness(1.2); }
+  to { transform: scale(1); filter: blur(0) brightness(1); }
+}
+
+@keyframes Herosection-drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+
+@keyframes Herosection-beam {
+  from { left: -40%; }
+  to { left: 130%; }
+}
+
+@keyframes Herosection-rise {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translateY(-420px); opacity: 0; }
+}
+
+@keyframes Herosection-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Herosection *,
+  .Herosection .Herosection__slide--active .Herosection__image {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .Herosection__beam,
+  .Herosection__sparks {
+    display: none;
+  }
+}

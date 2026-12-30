@@ -1,0 +1,267 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap');
+
+.HomeFaq {
+  --green-dark: #063d22;
+  --green: #0b6b2f;
+  --gold: #f7b500;
+  --white: #ffffff;
+  --muted: #5d6f64;
+
+  font-family: 'Nunito', system-ui, sans-serif;
+}
+
+.HomeFaq *,
+.HomeFaq *::before,
+.HomeFaq *::after {
+  box-sizing: border-box;
+}
+
+.HomeFaq__container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- FAQ ---------- */
+.HomeFaq__faqArea {
+  padding: clamp(40px, 7vw, 96px) 0;
+  background: #f8f8f1;
+}
+
+.HomeFaq__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: clamp(28px, 6vw, 90px);
+}
+
+.HomeFaq__tagline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.HomeFaq__tagline::before {
+  content: '';
+  width: 28px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--gold);
+}
+
+.HomeFaq__title {
+  margin: 0 0 16px;
+  color: var(--green-dark);
+  font-size: clamp(26px, 3.6vw, 46px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.HomeFaq__intro {
+  max-width: 420px;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(14px, 1.3vw, 16px);
+  line-height: 1.7;
+}
+
+.HomeFaq__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.HomeFaq__item {
+  border-bottom: 1px solid #dfe3d8;
+}
+
+.HomeFaq__heading {
+  margin: 0;
+}
+
+.HomeFaq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 24px 0;
+  border: 0;
+  background: none;
+  color: var(--green-dark);
+  font: 800 clamp(15px, 1.4vw, 17px) / 1.45 'Nunito', system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.HomeFaq__question:hover {
+  color: var(--green);
+}
+
+/* Plus sign that turns into minus */
+.HomeFaq__icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #e8f0df;
+  transition: background 0.3s ease;
+}
+
+.HomeFaq__icon::before,
+.HomeFaq__icon::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 9px;
+  width: 12px;
+  height: 2px;
+  background: var(--green-dark);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.HomeFaq__icon::after {
+  transform: rotate(90deg);
+}
+
+.HomeFaq__item--open .HomeFaq__icon {
+  background: var(--green-dark);
+}
+
+.HomeFaq__item--open .HomeFaq__icon::before {
+  background: var(--gold);
+}
+
+.HomeFaq__item--open .HomeFaq__icon::after {
+  background: var(--gold);
+  transform: rotate(0);
+}
+
+/* Smooth open and close */
+.HomeFaq__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.35s ease, visibility 0.35s;
+}
+
+.HomeFaq__item--open .HomeFaq__panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.HomeFaq__panelInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.HomeFaq__answer {
+  margin: 0;
+  padding: 0 46px 22px 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+
+/* ---------- Contact card ---------- */
+.HomeFaq__contactArea {
+  padding: clamp(36px, 5vw, 70px) 0;
+  background: #eaf2e5;
+}
+
+.HomeFaq__card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid #dbe6d4;
+  border-radius: 26px;
+  background: var(--white);
+  box-shadow: 0 18px 40px rgba(6, 61, 34, 0.08);
+}
+
+.HomeFaq__info {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-style: normal;
+  line-height: 1.8;
+}
+
+.HomeFaq__actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.HomeFaq__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 26px;
+  border: 1.5px solid #cfd8cc;
+  border-radius: 999px;
+  color: var(--green-dark);
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.HomeFaq__button--primary {
+  border-color: var(--green-dark);
+  background: var(--green-dark);
+  color: var(--white);
+}
+
+.HomeFaq__button:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+}
+
+.HomeFaq a:focus-visible,
+.HomeFaq button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 991px) {
+  .HomeFaq__layout { grid-template-columns: minmax(0, 1fr); }
+
+  .HomeFaq__card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 575px) {
+  .HomeFaq__container { padding: 0 16px; }
+  .HomeFaq__question { padding: 18px 0; }
+  .HomeFaq__answer { padding-right: 0; font-size: 14px; }
+  .HomeFaq__card { border-radius: 20px; }
+  .HomeFaq__actions {
+    flex-direction: column;
+    align-self: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .HomeFaq *,
+  .HomeFaq *::before,
+  .HomeFaq *::after {
+    transition: none !important;
+  }
+}

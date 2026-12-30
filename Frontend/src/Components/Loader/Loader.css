@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap');
+
+.Loader {
+  --green-dark: #063d22;
+  --green: #0b6b2f;
+  --green-bright: #12a832;
+  --gold: #f7b500;
+  --gold-soft: #ffe08a;
+  --orange: #ff7a00;
+  --ease: cubic-bezier(0.76, 0, 0.24, 1);
+
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  font-family: 'Nunito', system-ui, sans-serif;
+  background: radial-gradient(circle at 50% 42%, var(--green) 0%, var(--green-dark) 62%, #032313 100%);
+  clip-path: circle(150% at 50% 50%);
+  transition: clip-path var(--exit) var(--ease);
+}
+
+/* Closes as a shrinking circle that reveals the page */
+.Loader--leave {
+  clip-path: circle(0% at 50% 50%);
+  pointer-events: none;
+}
+
+.Loader__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 24px;
+  animation: Loader-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: opacity 0.3s ease, transform var(--exit) var(--ease);
+}
+
+.Loader--leave .Loader__content {
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+.Loader__emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(170px, 46vw, 220px);
+  aspect-ratio: 1;
+}
+
+/* Spinning gold arc */
+.Loader__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(transparent 10%, var(--green-bright), var(--gold), var(--orange), transparent 92%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  animation: Loader-spin 1.2s linear infinite;
+}
+
+.Loader__disc {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--gold), 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 60px rgba(247, 181, 0, 0.25);
+}
+
+.Loader__logo {
+  position: relative;
+  width: 70%;
+  height: auto;
+  animation: Loader-breathe 1.4s ease-in-out infinite;
+}
+
+.Loader__name {
+  margin: 0;
+  color: var(--gold-soft);
+  font-size: clamp(20px, 5.5vw, 26px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.Loader__track {
+  width: 180px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.Loader__fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--green-bright), var(--gold), var(--orange));
+  transform-origin: left;
+  animation: Loader-fill var(--total) cubic-bezier(0.45, 0, 0.25, 1) both;
+}
+
+@keyframes Loader-enter {
+  from { opacity: 0; transform: translateY(14px) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes Loader-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes Loader-breathe {
+  50% { transform: scale(1.06); }
+}
+
+@keyframes Loader-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Loader,
+  .Loader * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .Loader--leave {
+    visibility: hidden;
+  }
+}
