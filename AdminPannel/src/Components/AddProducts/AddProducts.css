@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.AddProducts { width: 100%; background: #fff; border-radius: 12px; font-family: 'Inter', system-ui, sans-serif; font-size: 13px; color: #152019; container-type: inline-size; box-shadow: 0 4px 18px rgba(30, 60, 30, 0.08); }
+.AddProducts *, .AddProducts *::before, .AddProducts *::after { box-sizing: border-box; }
+.AddProducts__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr); gap: 20px; padding: 16px 18px; }
+.AddProducts__panel { min-width: 0; }
+.AddProducts__heading { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 14px; font-weight: 700; }
+.AddProducts__heading .AddProducts__svg { width: 20px; height: 20px; color: #0d5a28; }
+.AddProducts__svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+.AddProducts__drop { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 10px; margin-bottom: 10px; border: 1.5px dashed #cfd4cc; border-radius: 10px; text-align: center; transition: 0.2s; }
+.AddProducts__drop--active { border-color: #0d5a28; background: #f0f7ed; }
+.AddProducts__cloud { color: #0d5a28; }
+.AddProducts__cloud .AddProducts__svg { width: 46px; height: 46px; }
+
+.AddProducts__choose, .AddProducts__save, .AddProducts__cancel { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; font: 600 12px 'Inter', system-ui, sans-serif; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+.AddProducts__choose { padding: 9px 26px; border: 0; background: #0a4d22; color: #fff; }
+.AddProducts__choose:hover, .AddProducts__save:hover, .AddProducts__cancel:hover { transform: translateY(-2px); box-shadow: 0 7px 16px rgba(13, 74, 34, 0.2); }
+
+.AddProducts__label { display: block; margin-bottom: 7px; font-size: 12px; font-weight: 600; }
+.AddProducts__required, .AddProducts__error { color: #d92121; }
+.AddProducts__error { display: block; margin: 5px 0; font-size: 11px; }
+
+.AddProducts__preview { position: relative; display: grid; place-items: center; aspect-ratio: 5 / 3; overflow: hidden; border-radius: 10px; background: #f4f5ef; color: #7b857d; }
+.AddProducts__preview img, .AddProducts__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.AddProducts__remove { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 50%; background: #e51e1e; color: #fff; cursor: pointer; }
+.AddProducts__thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.AddProducts__thumb { width: 52px; height: 44px; padding: 0; overflow: hidden; border: 2px solid transparent; border-radius: 8px; background: none; cursor: pointer; }
+.AddProducts__thumb--active { border-color: #0d5a28; }
+
+.AddProducts__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.AddProducts__field { min-width: 0; }
+.AddProducts__field--wide { grid-column: 1 / -1; }
+.AddProducts__input { width: 100%; height: 36px; padding: 0 10px; border: 1px solid #d5d9d2; border-radius: 7px; background: #fff; color: inherit; font: 400 12px 'Inter', system-ui, sans-serif; outline: none; }
+.AddProducts__input:focus, .AddProducts__editor:focus-within { border-color: #0d5a28; box-shadow: 0 0 0 3px rgba(13, 90, 40, 0.12); }
+.AddProducts__textarea { height: 56px; padding: 9px 10px; resize: vertical; }
+
+.AddProducts__dropdown { position: relative; }
+.AddProducts__trigger { display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+.AddProducts__chevron { width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.2s; }
+.AddProducts__chevron--open { transform: rotate(225deg); }
+.AddProducts__menu { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 20; max-height: 220px; overflow-y: auto; margin: 0; padding: 6px; list-style: none; background: #fff; border: 1px solid #e3e6df; border-radius: 12px; box-shadow: 0 16px 36px rgba(13, 50, 25, 0.18); }
+.AddProducts__option { display: flex; justify-content: space-between; width: 100%; padding: 9px 12px; border: 0; border-radius: 8px; background: none; color: inherit; font: 500 12px 'Inter', system-ui, sans-serif; cursor: pointer; }
+.AddProducts__option:hover { background: #f0f6ed; }
+.AddProducts__option--active { background: #e5f1e0; color: #0a4d22; font-weight: 700; }
+
+.AddProducts__switch { position: relative; display: inline-flex; align-items: center; gap: 10px; height: 36px; cursor: pointer; }
+.AddProducts__switch input { position: absolute; opacity: 0; }
+.AddProducts__slider { position: relative; width: 34px; height: 18px; border-radius: 999px; background: #bbc2ba; transition: 0.2s; }
+.AddProducts__slider::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: 0.2s; }
+.AddProducts__switch input:checked + .AddProducts__slider { background: #0d6b2c; }
+.AddProducts__switch input:checked + .AddProducts__slider::after { transform: translateX(16px); }
+.AddProducts__switch input:focus-visible + .AddProducts__slider { outline: 2px solid #d99a08; outline-offset: 2px; }
+
+.AddProducts__editor { overflow: hidden; border: 1px solid #d5d9d2; border-radius: 7px; }
+.AddProducts__toolbar { display: flex; flex-wrap: wrap; gap: 3px; padding: 4px 6px; border-bottom: 1px solid #e1e4de; background: #fafbf9; }
+.AddProducts__tool { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 6px; background: none; color: #152019; font: 500 14px Georgia, serif; cursor: pointer; }
+.AddProducts__tool:hover { background: #edf3ea; }
+.AddProducts__tool--active { background: #0a4d22; color: #fff; }
+.AddProducts__tool--active:hover { background: #0a4d22; }
+.AddProducts__content .tiptap { min-height: 80px; max-height: 260px; overflow-y: auto; padding: 10px; outline: none; }
+.AddProducts__content p { margin: 0 0 6px; }
+.AddProducts__content ul { list-style: disc; padding-left: 22px; }
+.AddProducts__content ol { list-style: decimal; padding-left: 22px; }
+.AddProducts__content a { color: #0d6b2c; text-decoration: underline; }
+.AddProducts__content img { max-width: 100%; height: auto; }
+.AddProducts__content p.is-editor-empty:first-child::before { content: attr(data-placeholder); float: left; height: 0; color: #8a928b; pointer-events: none; }
+
+.AddProducts__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; padding: 14px; background: #fcf9ee; border-radius: 0 0 12px 12px; }
+.AddProducts__save, .AddProducts__cancel { min-width: 120px; padding: 10px 22px; }
+.AddProducts__save { border: 1px solid #0a4d22; background: #0a4d22; color: #fff; }
+.AddProducts__save:disabled { opacity: 0.6; cursor: wait; }
+.AddProducts__cancel { border: 1px solid #e3b23c; background: #fffdf6; color: #152019; }
+.AddProducts__message { color: #0a4d22; font-weight: 600; }
+.AddProducts__message:empty { display: none; }
+
+@container (max-width: 760px) {
+  .AddProducts__grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@container (max-width: 480px) {
+  .AddProducts__grid { padding: 14px 12px; }
+  .AddProducts__fields { grid-template-columns: minmax(0, 1fr); }
+  .AddProducts__input { font-size: 16px; }
+  .AddProducts__save, .AddProducts__cancel { width: 100%; }
+}
+
+/* Full screen layout */
+/* If your app has a top navbar, set --AddProducts-offset to its height, e.g. 64px */
+.AddProducts { display: flex; flex-direction: column; align-self: stretch; flex: 1; min-width: 0; min-height: calc(100vh - var(--AddProducts-offset, 0px)); min-height: calc(100dvh - var(--AddProducts-offset, 0px)); border-radius: 0; box-shadow: none; }
+.AddProducts__header { padding: 18px 18px 14px; border-bottom: 1px solid #edeee8; }
+.AddProducts__title { margin: 0; color: #0a4d22; font-size: 24px; font-weight: 700; line-height: 1.3; text-align: left; }
+.AddProducts__grid { flex: 1; }
+.AddProducts__footer { border-radius: 0; }
+
+/* The text editor takes up any spare height */
+.AddProducts__panel { display: flex; flex-direction: column; }
+.AddProducts__fields { flex: 1; grid-template-rows: repeat(4, auto) 1fr; }
+.AddProducts__fields > .AddProducts__field:last-child { display: flex; flex-direction: column; }
+.AddProducts__editor { flex: 1; display: flex; flex-direction: column; }
+.AddProducts__content { flex: 1; display: flex; flex-direction: column; }
+.AddProducts__content .tiptap { flex: 1; min-height: 120px; max-height: 50vh; }
+
+@container (max-width: 480px) {
+  .AddProducts__header { padding: 14px 12px; }
+  .AddProducts__title { font-size: 20px; }
+  .AddProducts__fields { grid-template-rows: none; }
+}

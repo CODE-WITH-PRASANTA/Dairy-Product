@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.DashboardOne {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(90deg, #fbfaf3, #fffdf7 50%, #fbf8ef);
+  border-top: 2px solid #dfe6cf;
+  font-family: 'Inter', system-ui, sans-serif;
+  container-type: inline-size;
+}
+
+.DashboardOne *,
+.DashboardOne *::before,
+.DashboardOne *::after {
+  box-sizing: border-box;
+}
+
+.DashboardOne__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.DashboardOne__card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 118px;
+  padding: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: linear-gradient(110deg, #fffefb 45%, var(--tint));
+  box-shadow: 0 3px 10px rgba(74, 68, 40, 0.09);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.DashboardOne__card::after {
+  content: '';
+  position: absolute;
+  right: -10%;
+  bottom: -38px;
+  width: 75%;
+  height: 65px;
+  border-radius: 50%;
+  background: var(--wave);
+  transform: rotate(-7deg);
+}
+
+.DashboardOne__card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(74, 68, 40, 0.14);
+}
+
+.DashboardOne__card--products {
+  --main: #0b5d1e;
+  --growth: #0b6b24;
+  --tint: #f0f5e8;
+  --wave: rgba(91, 146, 70, 0.13);
+  --border: #e4ead9;
+}
+
+.DashboardOne__card--blogs {
+  --main: #d99a08;
+  --growth: #a86f00;
+  --tint: #fdf3dc;
+  --wave: rgba(217, 154, 8, 0.11);
+  --border: #f1e6c9;
+}
+
+.DashboardOne__card--enquiries {
+  --main: #07485a;
+  --growth: #0b6b24;
+  --tint: #e6f0f1;
+  --wave: rgba(30, 110, 125, 0.12);
+  --border: #d9e6e6;
+}
+
+.DashboardOne__card--orders {
+  --main: #b91c1c;
+  --growth: #b91c1c;
+  --tint: #fce9e4;
+  --wave: rgba(200, 50, 40, 0.11);
+  --border: #f2dcd5;
+}
+
+.DashboardOne__icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--main);
+  color: #fff;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.14);
+}
+
+.DashboardOne__icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.DashboardOne__content {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.DashboardOne__title {
+  margin: 0;
+  color: #17251c;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.DashboardOne__count {
+  margin: 2px 0 8px;
+  color: #062e16;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.DashboardOne__growth {
+  margin: 0;
+  color: #27332b;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.DashboardOne__percent {
+  color: var(--growth);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.DashboardOne__art {
+  position: absolute;
+  right: 6px;
+  bottom: 0;
+  width: 78px;
+  height: 100px;
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.DashboardOne__art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Narrow desktop: tighten so four cards still fit */
+@container (max-width: 1150px) {
+  .DashboardOne__grid { gap: 12px; }
+  .DashboardOne__card { gap: 12px; padding: 14px 12px; }
+  .DashboardOne__icon { width: 52px; height: 52px; }
+  .DashboardOne__icon svg { width: 25px; height: 25px; }
+  .DashboardOne__art { width: 60px; opacity: 0.25; }
+}
+
+/* Tablet: two per row */
+@container (max-width: 900px) {
+  .DashboardOne__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Mobile: one per row */
+@container (max-width: 500px) {
+  .DashboardOne__grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .DashboardOne__card { transition: none; }
+}

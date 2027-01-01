@@ -22,6 +22,7 @@ import About from "./Pages/About/About";
 import Gallery from "./Components/Gallery/Gallery";
 import TermAndCondition from "./Components/TermAndCondition/TermAndCondition";
 import PrivacyPolicy from "./Components/PrivacyPolicy/PrivacyPolicy";
+import ShopDetails from "./Pages/ShopDetails/ShopDetails";
 
 // Scroll To Top
 const ScrollToTop = () => {
@@ -56,7 +57,9 @@ const App = () => {
         <Route path="/gallery" element={<Gallery/>} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/faqs" element={<FaqMain />} />
+
         <Route path="/shop" element={<ShopMain />} />
+        <Route path="/shop-details" element={<ShopDetails/>} />
 
         <Route path="/terms-and-conditions" element={<TermAndCondition/>} />
         <Route path="/privacy-policy" element={<PrivacyPolicy/>} />

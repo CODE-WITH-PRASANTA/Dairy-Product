@@ -14,6 +14,8 @@ import Dashboard from "./Pages/Dashboard/Dashboard";
 
 import "./App.css";
 import ProtectedRoutes from "./Components/ProtectedRoutes/ProtectedRoutes";
+import AddProducts from "./Components/AddProducts/AddProducts";
+import ManageProduct from "./Components/ManageProduct/ManageProduct";
 
 const App = () => {
   return (
@@ -34,6 +36,9 @@ const App = () => {
               path="/dashboard"
               element={<Dashboard />}
             />
+            
+            <Route path="/products/add" element={<AddProducts/>} />
+            <Route path="/products" element={<ManageProduct/>} />
 
           </Route>
         </Route>
